@@ -1,26 +1,51 @@
 {
-  "name": "wardwatch-cna",
+  "name": "wardwatch",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "db:cli": "npx supabase --version",
+    "db:status": "npx supabase migration list --local",
+    "db:status:remote": "npx supabase migration list --linked",
+    "db:types": "npx supabase gen types typescript --linked --schema public",
+    "db:migrations": "npx supabase migration list --local",
+    "db:push:dry": "npx supabase db push --dry-run --linked",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.9",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.83.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.92.0",
+    "react-leaflet": "^5.0.0",
+    "recharts": "^3.11.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jsdom": "^26.1.0",
+    "supabase": "^3.4.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.4"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

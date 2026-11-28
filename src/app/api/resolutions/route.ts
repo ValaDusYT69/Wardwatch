@@ -1,0 +1,2 @@
+import { resolutionSchema } from "@/lib/validations/report"; import { rpcRoute } from "@/lib/workflow-api"; import { z } from "zod";
+export async function POST(req:Request){const body=z.object({assignmentId:z.string().uuid(),description:resolutionSchema.shape.description}).parse(await req.json());return rpcRoute(req,"authority_submit_resolution","AUTHORITY",{p_assignment_id:body.assignmentId,p_description:body.description});}
